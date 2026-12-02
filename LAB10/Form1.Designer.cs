@@ -1,19 +1,19 @@
-﻿namespace LAB10;
+using System.Drawing;
+using System.Windows.Forms;
 
-partial class Form1
+namespace LAB10;
+
+public partial class Form1
 {
-    /// <summary>
-    ///  Required designer variable.
-    /// </summary>
-    private System.ComponentModel.IContainer components = null;
+    private System.ComponentModel.IContainer? components;
+    private TabControl tabControlMain = null!;
+    private TabPage tabPageBasics = null!;
+    private TabPage tabPageControls = null!;
+    private TabPage tabPageQuestionnaire = null!;
 
-    /// <summary>
-    ///  Clean up any resources being used.
-    /// </summary>
-    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
     protected override void Dispose(bool disposing)
     {
-        if (disposing && (components != null))
+        if (disposing && components is not null)
         {
             components.Dispose();
         }
@@ -21,19 +21,60 @@ partial class Form1
         base.Dispose(disposing);
     }
 
-    #region Windows Form Designer generated code
-
-    /// <summary>
-    ///  Required method for Designer support - do not modify
-    ///  the contents of this method with the code editor.
-    /// </summary>
     private void InitializeComponent()
     {
-        components = new System.ComponentModel.Container();
+        tabControlMain = new TabControl();
+        tabPageBasics = new TabPage();
+        tabPageControls = new TabPage();
+        tabPageQuestionnaire = new TabPage();
+        tabControlMain.SuspendLayout();
+        SuspendLayout();
+        //
+        // tabControlMain
+        //
+        tabControlMain.Controls.Add(tabPageBasics);
+        tabControlMain.Controls.Add(tabPageControls);
+        tabControlMain.Controls.Add(tabPageQuestionnaire);
+        tabControlMain.Dock = DockStyle.Fill;
+        tabControlMain.Name = "tabControlMain";
+        tabControlMain.SelectedIndex = 0;
+        tabControlMain.TabIndex = 0;
+        //
+        // tabPageBasics
+        //
+        tabPageBasics.Name = "tabPageBasics";
+        tabPageBasics.Padding = new Padding(3);
+        tabPageBasics.TabIndex = 0;
+        tabPageBasics.Text = "Основы";
+        tabPageBasics.UseVisualStyleBackColor = true;
+        //
+        // tabPageControls
+        //
+        tabPageControls.Name = "tabPageControls";
+        tabPageControls.Padding = new Padding(3);
+        tabPageControls.TabIndex = 1;
+        tabPageControls.Text = "Элементы управления";
+        tabPageControls.UseVisualStyleBackColor = true;
+        //
+        // tabPageQuestionnaire
+        //
+        tabPageQuestionnaire.Name = "tabPageQuestionnaire";
+        tabPageQuestionnaire.Padding = new Padding(3);
+        tabPageQuestionnaire.TabIndex = 2;
+        tabPageQuestionnaire.Text = "Анкета участника";
+        tabPageQuestionnaire.UseVisualStyleBackColor = true;
+        //
+        // Form1
+        //
+        AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(800, 450);
-        Text = "Form1";
+        ClientSize = new Size(1000, 760);
+        Controls.Add(tabControlMain);
+        MinimumSize = new Size(760, 600);
+        Name = "Form1";
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "LAB10 — Windows Forms";
+        tabControlMain.ResumeLayout(false);
+        ResumeLayout(false);
     }
-
-    #endregion
 }
